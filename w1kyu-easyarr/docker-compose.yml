@@ -16,7 +16,7 @@ services:
 
   # One-shot (SPEC §7.4): /data tree, API keys, minimal service configs. Idempotent (D-031).
   init:
-    image: ghcr.io/w1kyu/easyarr:sha-00902fd@sha256:a677ad78abb557355b56315574dce53fd9f84c0a9aa26632f51fe1f7a16e3c58
+    image: ghcr.io/w1kyu/easyarr:sha-9e0c97a@sha256:27fcce0c461f80f02cd632dce73c5897eaffe6493f70c4183cdae6617d6d2e1b
     user: '0:0'
     command: ['init']
     restart: on-failure
@@ -30,7 +30,7 @@ services:
 
   # Dashboard + setup wizard.
   dashboard:
-    image: ghcr.io/w1kyu/easyarr:sha-00902fd@sha256:a677ad78abb557355b56315574dce53fd9f84c0a9aa26632f51fe1f7a16e3c58
+    image: ghcr.io/w1kyu/easyarr:sha-9e0c97a@sha256:27fcce0c461f80f02cd632dce73c5897eaffe6493f70c4183cdae6617d6d2e1b
     restart: on-failure
     depends_on:
       init:
@@ -59,7 +59,7 @@ services:
 
   # Owns the network namespace for every download/search service (SPEC §5).
   vpn:
-    image: ghcr.io/w1kyu/easyarr-vpn:sha-00902fd@sha256:2fb678e749d2e97d5b576a616d10e42eefd579a67e48a62b1549420716788e9b
+    image: ghcr.io/w1kyu/easyarr-vpn:sha-9e0c97a@sha256:5ded4f099228d3894bcf6d3df86ceaf12000b4dc707f82a474e4ecfa5bce7941
     restart: on-failure
     # The apps that share this network also get this hostname. Without it, they get the random
     # container ID, and Bazarr can't start or save its settings when that ID looks like a number
@@ -78,13 +78,14 @@ services:
       VERSION_INFORMATION: 'off'
     volumes:
       - ${APP_DATA_DIR}/data/vpn:/gluetun
-    # Healthy = kill switch in place, not "VPN connected" (D-040). Same as the image's HEALTHCHECK.
+    # Healthy = kill switch in place, not "VPN connected" (D-040). Same as the image's HEALTHCHECK,
+    # but with a longer start period: one "unhealthy" on a slow server stops the start of every app (D-134).
     healthcheck:
       test: ['CMD', '/easyarr/healthcheck.sh']
       interval: 10s
       timeout: 5s
       retries: 3
-      start_period: 20s
+      start_period: 300s
 
   qbittorrent:
     image: linuxserver/qbittorrent:5.3.0@sha256:75ecbb1c89ab7b0a21c4bde40b4820e4f1649d2d56d83b91913422155e8d2a5f
@@ -384,10 +385,11 @@ services:
     ports:
       - '39055:5055'
     healthcheck:
+      # Not /api/v1/status: it asks GitHub, and hangs when GitHub doesn't answer.
       test:
         [
           'CMD-SHELL',
-          'wget --no-verbose --tries=1 --spider http://localhost:5055/api/v1/status || exit 1',
+          'wget --no-verbose --tries=1 --spider http://localhost:5055/api/v1/settings/public || exit 1',
         ]
       interval: 30s
       timeout: 10s
