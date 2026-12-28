@@ -3,7 +3,7 @@ id: w1kyu-zeiger
 category: developer
 name: Zeiger
 icon: https://raw.githubusercontent.com/w1kyu/umbrel-app-store/master/w1kyu-zeiger/icon.svg
-version: '1.0.0'
+version: '1.0.1'
 tagline: Private app, installs only on w1kyu's own Umbrel
 description: >-
   Zeiger is a private C++ learning platform for a small study group.
@@ -11,7 +11,7 @@ description: >-
 
   You can't install this app: its image is not published and exists only on w1kyu's own Umbrel.
   The entry is here so that this one Umbrel can install and update it.
-releaseNotes: ''
+releaseNotes: No visible changes. The image now carries its version label.
 developer: w1kyu
 website: https://github.com/w1kyu/umbrel-app-store
 dependencies: []
