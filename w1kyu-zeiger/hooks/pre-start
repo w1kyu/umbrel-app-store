@@ -1,0 +1,14 @@
+#!/usr/bin/env bash
+# The image runs as uid 1001; Umbrel's folders belong to 1000. Runs as root before every start.
+set -euo pipefail
+
+db="${APP_DATA_DIR:?}/data/db"
+backups="${UMBREL_ROOT:?}/home/Zeiger/backups"
+
+mkdir -p "${db}" "${backups}"
+chown 1000:1000 "${backups%/*}"
+chown -R 1001:1001 "${db}"
+chmod 700 "${db}"
+# Group 1000 (the umbrel user) can read the backups, for the copy to a second device.
+chown -R 1001:1000 "${backups}"
+chmod 2750 "${backups}"

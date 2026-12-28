@@ -1,0 +1,64 @@
+# Zeiger as an Umbrel app. Differences from ../../docker-compose.yml: the image comes from the private
+# registry on the Umbrel (docs/SELF_HOSTING.md → Umbrel app) and the data lives in Umbrel's folders.
+services:
+  app_proxy:
+    environment:
+      APP_HOST: w1kyu-zeiger_app_1
+      APP_PORT: 4311
+
+  runner:
+    image: 127.0.0.1:39500/zeiger:4dacf9d@sha256:4f5d6eb7df12cb600e8f1dc866a6d384861387cc1ac7da254a29f5c2f3113560
+    user: '0:0'
+    command: ['node', 'apps/api/dist/runner-daemon.js']
+    restart: unless-stopped
+    network_mode: none
+    ipc: none
+    read_only: true
+    tmpfs:
+      - '/tmp:rw,exec,nosuid,nodev,size=128m,mode=1777'
+    volumes:
+      - runner_sock:/run/zeiger-runner
+    cap_drop: ['ALL']
+    cap_add: ['SETUID', 'SETGID', 'CHOWN', 'FOWNER', 'DAC_OVERRIDE']
+    security_opt: ['no-new-privileges:true']
+    pids_limit: 96
+    mem_limit: 768m
+    memswap_limit: 768m
+    cpus: '1.5'
+    environment:
+      HDA_CPP_RUNNER_SOCKET: /run/zeiger-runner/runner.sock
+      RUNNER_CONCURRENCY: '1'
+      RUNNER_SANDBOX_UID: '29876'
+      RUNNER_SANDBOX_GID: '29876'
+
+  app:
+    image: 127.0.0.1:39500/zeiger:4dacf9d@sha256:4f5d6eb7df12cb600e8f1dc866a6d384861387cc1ac7da254a29f5c2f3113560
+    depends_on:
+      - runner
+    restart: unless-stopped
+    ports:
+      # Only for Tailscale Funnel on this machine: students must not meet the Umbrel login.
+      - '127.0.0.1:8080:4311'
+    read_only: true
+    tmpfs:
+      - '/tmp:rw,nosuid,nodev,size=32m'
+    cap_drop: ['ALL']
+    security_opt: ['no-new-privileges:true']
+    volumes:
+      - ${APP_DATA_DIR}/data/db:/app/data
+      - runner_sock:/run/zeiger-runner:ro
+      # Outside the app folder, so the backups survive an uninstall. Visible in Files → Zeiger.
+      - ${UMBREL_ROOT}/home/Zeiger/backups:/app/backups
+    environment:
+      HOST: 0.0.0.0
+      PORT: '4311'
+      ZEIGER_AUTH_MODE: multiuser
+      TRUST_PROXY: 'true'
+      ALLOWED_HOSTS: 'localhost,127.0.0.1,*.ts.net,${DEVICE_HOSTNAME},${DEVICE_DOMAIN_NAME}'
+      ZEIGER_COOKIE_SECURE: auto
+      HDA_CPP_RUNNER_SOCKET: /run/zeiger-runner/runner.sock
+      HDA_CPP_STATIC_DIR: /app/apps/web/dist
+      HDA_CPP_BACKUP_DIR: /app/backups
+
+volumes:
+  runner_sock:
