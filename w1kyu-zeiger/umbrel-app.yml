@@ -3,7 +3,7 @@ id: w1kyu-zeiger
 category: developer
 name: Zeiger
 icon: https://raw.githubusercontent.com/w1kyu/umbrel-app-store/master/w1kyu-zeiger/icon.svg
-version: '1.0.1'
+version: '1.1.0'
 tagline: Private app, installs only on w1kyu's own Umbrel
 description: >-
   Zeiger is a private C++ learning platform for a small study group.
@@ -11,7 +11,15 @@ description: >-
 
   You can't install this app: its image is not published and exists only on w1kyu's own Umbrel.
   The entry is here so that this one Umbrel can install and update it.
-releaseNotes: No visible changes. The image now carries its version label.
+releaseNotes: >-
+  The whole path from the first line of C++ to the work of a C++ engineer: 427 lessons in 76 chapters instead of 59 lessons.
+
+
+  New tracks: Ground zero, Algorithms and data structures (AuD), Programming 2, Modern C++, Algorithms II, Systems C++,
+  Engineering craft and Masterworks. Programming 1 is larger. There are 8 exams instead of 3.
+
+
+  Your accounts, progress and backups stay as they are.
 developer: w1kyu
 website: https://github.com/w1kyu/umbrel-app-store
 dependencies: []

@@ -7,10 +7,12 @@ services:
       APP_PORT: 4311
 
   runner:
-    image: 127.0.0.1:39500/zeiger:202f026@sha256:16f449038b80ffc895ae2ed13fb1e52ef4c99a4b6cc7b6084e5132d20eaf5e6b
+    image: 127.0.0.1:39500/zeiger:60a0029@sha256:c0f5438d8c2341e9a8097c492746839febf651671d950932b3a2a4dd32b86e8c
     user: '0:0'
     command: ['node', 'apps/api/dist/runner-daemon.js']
     restart: unless-stopped
+    # Reaps the processes that a lesson leaves behind.
+    init: true
     network_mode: none
     ipc: none
     read_only: true
@@ -32,7 +34,7 @@ services:
       RUNNER_SANDBOX_GID: '29876'
 
   app:
-    image: 127.0.0.1:39500/zeiger:202f026@sha256:16f449038b80ffc895ae2ed13fb1e52ef4c99a4b6cc7b6084e5132d20eaf5e6b
+    image: 127.0.0.1:39500/zeiger:60a0029@sha256:c0f5438d8c2341e9a8097c492746839febf651671d950932b3a2a4dd32b86e8c
     depends_on:
       - runner
     restart: unless-stopped
