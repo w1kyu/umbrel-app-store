@@ -3,7 +3,7 @@ id: w1kyu-zeiger
 category: developer
 name: Zeiger
 icon: https://raw.githubusercontent.com/w1kyu/umbrel-app-store/master/w1kyu-zeiger/icon.svg
-version: '1.1.0'
+version: '1.2.0'
 tagline: Private app, installs only on w1kyu's own Umbrel
 description: >-
   Zeiger is a private C++ learning platform for a small study group.
@@ -12,11 +12,10 @@ description: >-
   You can't install this app: its image is not published and exists only on w1kyu's own Umbrel.
   The entry is here so that this one Umbrel can install and update it.
 releaseNotes: >-
-  The whole path from the first line of C++ to the work of a C++ engineer: 427 lessons in 76 chapters instead of 59 lessons.
+  Deliberate practice across all 9 tracks: Review now includes Cards, Coach (weak-spot detection, fragile-lesson tracking, and unlabeled blind mixed drills), and Endless Drills (12 seeded parametric generators across coding, algorithms, systems, and engineering).
 
 
-  New tracks: Ground zero, Algorithms and data structures (AuD), Programming 2, Modern C++, Algorithms II, Systems C++,
-  Engineering craft and Masterworks. Programming 1 is larger. There are 8 exams instead of 3.
+  Four new timed 90-minute mock exams for Modern C++, Algorithms II, Systems C++, and Engineering craft (12 exams total), plus post-solve solution metrics and automatic pre-migration database snapshots.
 
 
   Your accounts, progress and backups stay as they are.
