@@ -1,0 +1,33 @@
+#!/usr/bin/env bash
+# Node container runs as uid 1000 (node), matching Umbrel's umbrel user (1000).
+# Creates persistent DB dir and Files -> Kagami folders before container start.
+set -euo pipefail
+
+data="${APP_DATA_DIR:?}/data"
+kagami_home="${UMBREL_ROOT:?}/home/Kagami"
+calendars="${kagami_home}/calendars"
+cfg="${kagami_home}/config.env"
+
+mkdir -p "${data}" "${calendars}"
+if [[ ! -f "${cfg}" ]]; then
+  cat <<'EOF' > "${cfg}"
+# Kagami settings (edit in Files -> Kagami -> config.env, then restart app)
+LOCATION_NAME=
+LAT=
+LON=
+DEST_NAME=
+DEST_LAT=
+DEST_LON=
+NIGHT_DIM_START=0
+NIGHT_DIM_END=7
+KAGAMI_API_TOKEN=
+SPOTIFY_CLIENT_ID=
+SPOTIFY_REFRESH_TOKEN=
+TOMTOM_API_KEY=
+SAIA_THROTTLE_URL=
+EOF
+fi
+
+chown -R 1000:1000 "${data}" "${kagami_home}"
+chmod 750 "${data}"
+chmod 640 "${cfg}"

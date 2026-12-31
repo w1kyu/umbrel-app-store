@@ -1,0 +1,33 @@
+# Kagami as an Umbrel app (mirrors w1kyu-zeiger).
+# Image lives in the private local registry on this Umbrel.
+# Calendars (.ics) and config.env live in Files -> Kagami so they survive uninstalls.
+services:
+  app_proxy:
+    environment:
+      APP_HOST: w1kyu-kagami_app_1
+      APP_PORT: 3090
+
+  app:
+    image: 127.0.0.1:39500/kagami:b8eef5b@sha256:e50516808000b610aa3df7f26c1a8378289bd829a3ec84c33cfb6f23809f86fd
+    restart: unless-stopped
+    ports:
+      # Direct LAN access for local desk screens and scripts without Umbrel login.
+      - '3090:3090'
+    read_only: true
+    tmpfs:
+      - '/tmp:rw,nosuid,nodev,size=16m'
+    cap_drop: ['ALL']
+    security_opt: ['no-new-privileges:true']
+    mem_limit: 192m
+    volumes:
+      - ${APP_DATA_DIR}/data:/data
+      - ${UMBREL_ROOT}/home/Kagami/calendars:/calendars:ro
+      - ${UMBREL_ROOT}/home/Kagami:/config:ro
+    environment:
+      HOST: 0.0.0.0
+      PORT: '3090'
+      DATA_DIR: /data
+      ICS_DIR: /calendars
+      CONFIG_FILE: /config/config.env
+      TZ: Europe/Berlin
+      TIMEZONE: Europe/Berlin
