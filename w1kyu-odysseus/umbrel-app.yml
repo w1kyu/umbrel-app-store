@@ -12,7 +12,7 @@ description: >-
 
   Before you install, put ajax-base-Q4_K_M.gguf and ajax-adapter-f32.gguf from
   huggingface.co/pewdsiepie/Ajax-9B-GGUF in Files → models → pewdsiepie → Ajax-9B-GGUF.
-  The model is unloaded after 15 minutes without use. The next message loads it again.
+  The model is unloaded after 1 hour without use. The next message loads it again.
 
 
   This is an unofficial package. Ajax has its refusals removed, so use it with care.
