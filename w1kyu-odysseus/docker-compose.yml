@@ -1,4 +1,4 @@
-# Odysseus 1.0.7 with Ajax 9B. Based on the upstream docker-compose.yml, without ntfy and published ports.
+# Odysseus 1.0.7. Based on the upstream docker-compose.yml, without ntfy and published ports.
 # Umbrel apps share one network, so the services have full names.
 services:
   app_proxy:
@@ -12,7 +12,6 @@ services:
     depends_on:
       - searxng
       - chromadb
-      - ajax
     volumes:
       - ${APP_DATA_DIR}/data/app:/app/data
       - ${APP_DATA_DIR}/data/logs:/app/logs
@@ -30,62 +29,10 @@ services:
       LOCALHOST_BYPASS: 'false'
       ODYSSEUS_ADMIN_USER: admin
       ODYSSEUS_ADMIN_PASSWORD: ${APP_PASSWORD}
-      # Ajax reads the tool list slowly on this small computer: do not stop the first answer.
+      # A local model can need minutes to load and to read the tool list: do not stop the first answer.
       ODYSSEUS_FIRST_TOKEN_TIMEOUT: '0'
       PUID: '1000'
       PGID: '1000'
-
-  ajax:
-    image: ghcr.io/ggml-org/llama.cpp:server-vulkan-b13880@sha256:d83e72bf9bcea4a2adcec908f13db307da1996abb7c3e61e4fe491b0e8a2790c
-    container_name: w1kyu-odysseus-ajax
-    restart: unless-stopped
-    environment:
-      GGML_VK_MAX_NODES_PER_SUBMIT: '20'
-    # An idle AMD card suspends after 5 s and Linux then moves the model from VRAM to RAM. Opening it keeps it awake.
-    entrypoint:
-      - /bin/sh
-      - -c
-      - 'while sleep 2; do for d in /dev/dri/renderD*; do true < "$$d"; done; done & exec /app/llama-server "$$@"'
-      - llama-server
-    command:
-      - --model
-      - /models/ajax-base-Q4_K_M.gguf
-      - --lora
-      - /models/ajax-adapter-f32.gguf
-      - --alias
-      - Ajax
-      - --jinja
-      - --host
-      - 0.0.0.0
-      - --port
-      - '8080'
-      # Leave only 384 MiB of VRAM free (default 1 GiB), so less of the model has to fit in RAM.
-      - --fit-target
-      - '384'
-      # Small graphics jobs: with the defaults, the driver reset an RX 6400 in the middle of a long prompt.
-      - --ubatch-size
-      - '256'
-      - --ctx-size
-      - '32768'
-      - --cache-type-k
-      - q8_0
-      - --cache-type-v
-      - q8_0
-      # Odysseus sends small background requests after each answer. With one slot, they push the chat out of the cache.
-      - --parallel
-      - '3'
-      - --kv-unified
-      - --cache-ram
-      - '0'
-      - --temp
-      - '1.0'
-      - --sleep-idle-seconds
-      - '3600'
-    # If memory runs out, the kernel stops the model first and not another app.
-    oom_score_adj: 1000
-    mem_limit: 5g
-    volumes:
-      - ${UMBREL_ROOT}/home/models/pewdsiepie/Ajax-9B-GGUF:/models:ro
 
   chromadb:
     image: docker.io/chromadb/chroma:1.5.9@sha256:1e0b73a187a28757c572acba508c46f48c9e8b0acaf5c20e6d95cdedce1acdf6
