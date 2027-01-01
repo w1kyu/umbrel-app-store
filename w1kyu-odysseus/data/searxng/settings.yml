@@ -1,0 +1,7 @@
+use_default_settings: true
+
+# Odysseus reads the results as JSON.
+search:
+  formats:
+    - html
+    - json

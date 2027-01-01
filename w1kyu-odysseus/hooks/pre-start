@@ -1,0 +1,8 @@
+#!/usr/bin/env bash
+# Runs as root before every start. Odysseus runs as uid 1000; Docker would create these folders as root.
+set -euo pipefail
+
+data="${APP_DATA_DIR:?}/data"
+mkdir -p "${data}"/{app,logs,chromadb} "${data}"/cookbook/{ssh,huggingface,local}
+chown 1000:1000 "${data}"/{app,logs} "${data}"/cookbook "${data}"/cookbook/{ssh,huggingface,local}
+chmod 700 "${data}"/cookbook/ssh

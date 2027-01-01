@@ -1,0 +1,33 @@
+manifestVersion: 1.1
+id: w1kyu-odysseus
+category: ai
+name: Odysseus
+icon: https://raw.githubusercontent.com/odysseus-dev/odysseus/v1.0.7/static/icons/icon-512.png
+version: '1.0.7'
+tagline: Private AI workspace with the local Ajax 9B model
+description: >-
+  Odysseus is a self-hosted AI workspace: chat, agents, web search, documents, notes and calendar.
+  This package also runs Ajax 9B, the model made for Odysseus, on the graphics card and processor of the Umbrel.
+
+
+  Before you install, put ajax-base-Q4_K_M.gguf and ajax-adapter-f32.gguf from
+  huggingface.co/pewdsiepie/Ajax-9B-GGUF in Files → models → pewdsiepie → Ajax-9B-GGUF.
+  The model is unloaded after 15 minutes without use. The next message loads it again.
+
+
+  This is an unofficial package. Ajax has its refusals removed, so use it with care.
+releaseNotes: ''
+developer: odysseus-dev
+website: https://github.com/odysseus-dev/odysseus
+dependencies: []
+permissions:
+  - GPU
+repo: https://github.com/odysseus-dev/odysseus
+support: https://github.com/w1kyu/umbrel-app-store/issues
+port: 39320
+gallery: []
+path: ''
+defaultUsername: admin
+deterministicPassword: true
+submitter: w1kyu
+submission: https://github.com/w1kyu/umbrel-app-store
