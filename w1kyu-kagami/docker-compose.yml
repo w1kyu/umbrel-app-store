@@ -8,7 +8,7 @@ services:
       APP_PORT: 3090
 
   app:
-    image: 127.0.0.1:39500/kagami:5f1a04e@sha256:2954da6b90e498c4dc07eb3f799112d1072688ab7e60beadcf07fe865a753303
+    image: 127.0.0.1:39500/kagami:1357fe9@sha256:f7e9587bed139ac7d506626cde9d098469a2137d08137565a56320c32f003e80
     restart: unless-stopped
     ports:
       # Direct LAN access for local desk screens and scripts without Umbrel login.

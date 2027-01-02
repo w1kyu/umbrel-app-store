@@ -3,7 +3,7 @@ id: w1kyu-kagami
 category: developer
 name: Kagami
 icon: https://raw.githubusercontent.com/w1kyu/umbrel-app-store/master/w1kyu-kagami/icon.svg
-version: '0.2.0'
+version: '0.3.0'
 tagline: Private app, installs only on w1kyu's own Umbrel
 description: >-
   Kagami is a private desk dashboard for w1kyu's Umbrel.
@@ -12,8 +12,8 @@ description: >-
   You can't install this app: its image is not published and exists only on w1kyu's own Umbrel.
   The entry is here so that this one Umbrel can install and update it.
 releaseNotes: >-
-  New screen: sun and prayer arc, a tile with a CPU line for each computer, hourly and daily weather,
-  album art, and all coming calendar events. Macs can now report too.
+  The screen is now made for a mouse and a keyboard: a command bar, tasks, a focus timer, prayer marks,
+  links, a full music panel, details for each computer, and the T3 Code threads that wait for you.
 developer: w1kyu
 website: https://github.com/w1kyu/umbrel-app-store
 dependencies: []
