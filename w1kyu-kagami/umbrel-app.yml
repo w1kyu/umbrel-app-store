@@ -3,7 +3,7 @@ id: w1kyu-kagami
 category: developer
 name: Kagami
 icon: https://raw.githubusercontent.com/w1kyu/umbrel-app-store/master/w1kyu-kagami/icon.svg
-version: '0.3.0'
+version: '0.3.1'
 tagline: Private app, installs only on w1kyu's own Umbrel
 description: >-
   Kagami is a private desk dashboard for w1kyu's Umbrel.
