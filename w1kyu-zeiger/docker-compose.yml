@@ -7,7 +7,7 @@ services:
       APP_PORT: 4311
 
   runner:
-    image: 127.0.0.1:39500/zeiger:75b94f0@sha256:a3eb1a32c43f7f35150c805edc837825bc998d281ed721165efef2f15f82738a
+    image: 127.0.0.1:39500/zeiger:2d6a169@sha256:2b3cb35c9f4c993aee26d4a489dfd312e43f447807c7aa77971b7099ecb5e324
     user: '0:0'
     command: ['node', 'apps/api/dist/runner-daemon.js']
     restart: unless-stopped
@@ -34,7 +34,7 @@ services:
       RUNNER_SANDBOX_GID: '29876'
 
   app:
-    image: 127.0.0.1:39500/zeiger:75b94f0@sha256:a3eb1a32c43f7f35150c805edc837825bc998d281ed721165efef2f15f82738a
+    image: 127.0.0.1:39500/zeiger:2d6a169@sha256:2b3cb35c9f4c993aee26d4a489dfd312e43f447807c7aa77971b7099ecb5e324
     depends_on:
       - runner
     restart: unless-stopped
